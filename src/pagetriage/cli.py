@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from dataclasses import asdict
 
@@ -28,6 +29,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="print JSON instead of a table")
     args = parser.parse_args(argv)
 
+    if not os.path.isfile(args.pdf):
+        print(f"pagetriage: no such file: {args.pdf}", file=sys.stderr)
+        return 1
     try:
         results = triage(args.pdf)
     except Exception as exc:  # pdfium raises generic errors for unreadable files

@@ -18,7 +18,8 @@ No ML, no OCR engine, CPU only. The single runtime dependency is
 ## Install
 
 ```
-pip install .          # from a checkout; Python >= 3.9
+pip install "git+https://github.com/vaishak96/pagetriage"   # Python >= 3.9
+pip install .          # or from a checkout
 pip install -e ".[dev]"  # to run the tests
 ```
 

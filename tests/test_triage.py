@@ -86,3 +86,15 @@ def test_cli_bad_file(tmp_path, capsys):
     bad.write_bytes(b"not a pdf")
     assert main([str(bad)]) == 1
     assert "cannot read" in capsys.readouterr().err
+
+
+def test_cli_missing_file(tmp_path, capsys):
+    assert main([str(tmp_path / "nope.pdf")]) == 1
+    assert "no such file" in capsys.readouterr().err
+
+
+def test_cli_not_a_pdf(tmp_path, capsys):
+    bad = tmp_path / "bad.pdf"
+    bad.write_text("hello")
+    assert main([str(bad)]) == 1
+    assert "cannot read" in capsys.readouterr().err
