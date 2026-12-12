@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pagetriage"
+version = "0.1.0"
+description = "Per-page PDF triage: born-digital, scanned, mixed or bad text layer, with reasons and a suggested extractor."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+authors = [{ name = "Vaishak D A" }]
+keywords = ["pdf", "ocr", "triage", "text-extraction", "rag"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+dependencies = ["pypdfium2>=4.30"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "reportlab>=4,<4.5", "pillow", "pypdf"]
+
+[project.scripts]
+pagetriage = "pagetriage.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pagetriage"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
