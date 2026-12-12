@@ -317,7 +317,12 @@ for page in triage("demo.pdf"):
 2     <span class="bd">born_digital</span>  text       3634 text characters, clean; images cover 0%
 3     <span class="bd">born_digital</span>  text       1535 text characters, clean; images cover 15%
 4     <span class="bd">born_digital</span>  text       2109 text characters, clean; images cover 6%
-<span class="c">...   pages 5 to 14: born_digital, text</span>
+<span class="c">...   pages 5 to 8: born_digital, text</span>
+9     <span class="bd">born_digital</span>  layout     2480 text characters, clean; images cover 0%; 53 vector paths (rules or boxes), possible tables
+10    <span class="bd">born_digital</span>  layout     2649 text characters, clean; images cover 0%; 33 vector paths (rules or boxes), possible tables
+<span class="c">...   pages 11 to 12: born_digital, text</span>
+13    <span class="bd">born_digital</span>  layout     686 text characters, clean; images cover 0%; 624 vector paths (rules or boxes), possible tables
+14    <span class="bd">born_digital</span>  layout     657 text characters, clean; images cover 0%; 1030 vector paths (rules or boxes), possible tables
 15    <span class="bd">born_digital</span>  layout     661 text characters, clean; images cover 0%; 947 vector paths (rules or boxes), possible tables</pre>
 <pre id="t-scan" hidden data-copy="pagetriage scanned3.pdf"><span class="p">$</span> pagetriage scanned3.pdf   <span class="c"># pages 1-3 of the same paper, rendered to images</span>
 <span class="h">page  verdict  extractor  reasons</span>
@@ -350,7 +355,7 @@ for page in triage("demo.pdf"):
     <p class="lede reveal">Run on 2026-12-12 from a fresh <code>pip install</code> straight from GitHub, on the Python 3.9 that ships with macOS. Every command is in the tabs above, so you can repeat it.</p>
     <div class="pgrid">
       <article class="card pf reveal"><div class="k">IRS Form W-9</div><div class="n">6<small>pages</small></div><p>All born-digital. The 4 pages with form boxes get the <code>layout</code> hint; the 2 prose pages get <code>text</code>.</p><div class="d"></div><div class="f">0.06 s on a laptop CPU</div></article>
-      <article class="card pf reveal"><div class="k">arXiv 1706.03762</div><div class="n">15<small>pages</small></div><p>All born-digital, including the figure pages. The last page, full of vector-drawn attention diagrams (947 paths), gets the <code>layout</code> hint.</p><div class="d"></div><div class="f">0.34 s wall clock</div></article>
+      <article class="card pf reveal"><div class="k">arXiv 1706.03762</div><div class="n">15<small>pages</small></div><p>All born-digital, including the figure pages. Five pages get the <code>layout</code> hint: the two results tables (pages 9 and 10) and the three pages of vector-drawn attention diagrams (13 to 15, up to 1,030 paths).</p><div class="d"></div><div class="f">0.34 s wall clock</div></article>
       <article class="card pf reveal"><div class="k">Image-only rescan</div><div class="n">3/3<small>scanned</small></div><p>The same paper rendered to images: every page is sent to <code>ocr</code>, because the text layer is empty.</p><div class="d"></div><div class="f">No OCR was run to decide</div></article>
       <article class="card pf reveal"><div class="k">Test suite</div><div class="n">20<small>tests pass</small></div><p>Synthetic PDFs built at test time cover every verdict, the CLI, JSON output, missing files and non-PDF input.</p><div class="d"></div><div class="f"><a href="https://github.com/vaishak96/pagetriage/tree/main/tests" target="_blank" rel="noopener">Read the tests &nearr;</a></div></article>
     </div>
@@ -516,7 +521,7 @@ const notes={
   't-json':'One object per page, with the raw signals behind the verdict.',
   't-py':'<code>triage(path)</code> returns a list of <code>PageResult</code> dataclasses.',
   't-w9':'US IRS Form W-9, public domain. A sample run, not an accuracy measurement.',
-  't-arx':'"Attention Is All You Need", arXiv 1706.03762 v7. Pages 5 to 14 elided; all 15 pages are born_digital.',
+  't-arx':'"Attention Is All You Need", arXiv 1706.03762 v7. Pages 5 to 8 and 11 to 12 elided (all text); all 15 pages are born_digital.',
   't-scan':'Pages 1 to 3 of the same paper, rendered to images and saved as an image-only PDF.'
 };
 const tabs=[...document.querySelectorAll('.tab')],note=document.getElementById('term-note');
